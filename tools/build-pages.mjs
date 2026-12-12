@@ -3,12 +3,11 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { experiencePage } from './experience-page.mjs';
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const P = (...p) => path.join(R, 'public', ...p);
 const SITE_URL = process.env.SITE_URL || 'https://matsuru.mobby.online'; // 公開先のドメイン
 const t = JSON.parse(readFileSync(path.join(R, 'content', 'ja.json'), 'utf8'));
-const TINT = {"gothic":"#6a5aa8","street":"#ff4d6d","ruby":"#c2234d","scrapbook":"#8fbce6","bloom":"#c8a2ec","graffiti":"#ff3b30","concrete":"#7f93b3","letter":"#86b6ea"};
+const TINT = {"gothic":"#6a5aa8","street":"#ff4d6d","ruby":"#c2234d","scrapbook":"#8fbce6","bloom":"#c8a2ec","graffiti":"#ff3b30","concrete":"#7f93b3","letter":"#86b6ea","magazine":"#8e2c3c","glass":"#b9a7ff","neon":"#b57bff","train":"#4fa7b8"};
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +59,8 @@ const footer = root => `<footer class="site-footer">
 
 // 公開前はメール登録フォーム。config.js に appStoreUrl を入れると、App Store ボタンに切り替わる。
 const cta = id => `<a class="cta is-live" data-cta hidden rel="noopener"><span class="cta-label">${esc(t.cta.live)}</span></a>
-<form class="waitlist" data-waitlist method="post" action="api/waitlist">
+<form class="waitlist glass" data-waitlist method="post" action="api/waitlist">
+<p class="wl-badge">${esc(t.waitlist.badge)}</p>
 <label class="wl-title" for="${id}">${esc(t.waitlist.title)}</label>
 <div class="wl-row"><input id="${id}" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="${esc(t.waitlist.label)}"><button class="cta is-live" type="submit">${esc(t.waitlist.button)}</button></div>
 <input class="wl-trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -101,16 +101,6 @@ ${['m','a','t','s','u','r','u'].map((c, i) => `<img class="s-l s-l${i}" src="img
 <button class="splash-skip" type="button">${esc(t.splash.skip)}</button>
 </div>
 
-<dialog id="experience-invite" class="experience-invite" aria-labelledby="experience-invite-title">
-<img src="img/previews/letter-hero.webp" width="640" height="1219" alt="" class="invite-home" decoding="async">
-<div class="invite-copy">
-<h2 id="experience-invite-title">アプリを体験してみる</h2>
-<p>推しの写真、好きな曲、チェキで、あなただけのホーム画面をつくれます。</p>
-<a class="cta is-live" href="experience/">ホーム画面をつくる</a>
-<form method="dialog"><button type="submit" class="invite-close">閉じる</button></form>
-</div>
-</dialog>
-
 ${header('')}
 <main id="main">
 
@@ -120,14 +110,21 @@ ${header('')}
 <h1 id="hero-title" class="hero-title"><span class="ln"><span>推しを、</span></span><span class="ln"><span>祀る。</span></span></h1>
 <p class="hero-lead">${esc(t.hero.lead)}</p>
 <ul class="hero-chips" aria-label="できること"><li class="glass"><i></i>ホームに追加</li><li class="glass"><b>9:16</b>カードで共有</li><li class="glass"><i></i>推して何日目</li></ul>
+<p class="ai-note">${esc(t.aiNote)}</p>
 </div>
+<div class="hero-side">
 <div class="hero-visual" data-tilt-root>
 <div class="rays" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"></div>
 <div class="orbit orbit-1" aria-hidden="true"></div><div class="orbit orbit-2" aria-hidden="true"></div>
 
-${phone('img/previews/letter-hero.webp', t.hero.phoneAlt, 'phone-back', false)}
+${phone('img/previews/bloom-hero.webp', t.hero.phoneAlt, 'phone-back', false)}
 ${phone('img/previews/gothic-hero.webp', t.hero.phoneAlt, 'phone-front', false)}
+</div>
+<a class="hero-more glass" href="#${d.id}">${esc(t.hero.moreDesigns)}<span aria-hidden="true">↓</span></a>
+<div class="hero-signup">
+${cta('wl-email-top')}
+</div>
 </div>
 </section>
 
@@ -153,10 +150,10 @@ ${v.items.map(i => `<li class="value reveal glass" data-glare style="--i:${v.ite
 <div class="showcase-tint" aria-hidden="true"></div>
 <div class="showcase-head"><p class="eyebrow">${esc(d.eyebrow)}</p><h2 id="designs-title">${esc(d.title)}</h2><p class="section-lead">${esc(d.lead)}</p></div>
 <div class="showcase-stage" aria-hidden="false">
-${d.items.map((i, k) => `<div class="sc-phone${k === 0 ? ' on' : ''}" data-i="${k}" data-tint="${TINT[i.key]}"><div class="phone"><div class="phone-screen"><img data-design="${i.key}" src="img/previews/${i.key}-hero.webp" width="640" height="1219" alt="${esc(i.name + d.altSuffix)}" decoding="async"></div></div></div>`).join('')}
+${d.items.map((i, k) => `<div class="sc-phone${k === 0 ? ' on' : ''}" data-i="${k}" data-tint="${TINT[i.key]}" data-en="${esc(i.en)}"${i.single ? ' data-single' : ''}><div class="phone"><div class="phone-screen"><img ${i.single ? '' : `data-design="${i.key}" `}src="img/previews/${i.key}${i.single ? '' : '-hero'}.webp" width="640" height="1219" alt="${esc(i.name + d.altSuffix)}" decoding="async"></div></div></div>`).join('')}
 </div>
 <div class="showcase-info glass">
-<p class="sc-count"><b data-sc-no>01</b><span> / 0${d.items.length}</span></p>
+<p class="sc-count"><b data-sc-no>01</b><span> / ${String(d.items.length).padStart(2, '0')}</span></p>
 <p class="sc-name" data-sc-name>${esc(d.items[0].name)}</p><p class="sc-en" data-sc-en>${esc(d.items[0].en)}</p>
 <div class="toggle" role="group" aria-label="${esc(d.toggleLabel)}">${d.modes.map((m, i) => `<button type="button" data-mode="${m.key}" aria-pressed="${i === 0}">${esc(m.label)}</button>`).join('')}</div>
 <div class="sc-nav"><button type="button" class="sc-arrow" data-step="-1" aria-label="前のデザイン">←</button><button type="button" class="sc-arrow" data-step="1" aria-label="次のデザイン">→</button></div>
@@ -164,12 +161,20 @@ ${d.items.map((i, k) => `<div class="sc-phone${k === 0 ? ' on' : ''}" data-i="${
 </div>
 </div>
 </div>
+<p class="ai-note reveal">${esc(t.aiNote)}</p>
 <p class="plan reveal glass">${esc(d.plan)}</p>
+</section>
+
+<section class="section gallery" id="${t.gallery.id}" aria-labelledby="gallery-title">
+<div class="section-head reveal"><p class="eyebrow">${esc(t.gallery.eyebrow)}</p><h2 id="gallery-title">${esc(t.gallery.title)}</h2><p class="section-lead">${esc(t.gallery.lead)}</p></div>
+<div class="gallery-shots">
+${t.gallery.items.map(i => `<figure class="reveal">${phone(`img/previews/${i.key}.webp`, i.name + d.altSuffix, 'is-shot', true, 640, 1387)}<figcaption>${esc(i.name)}</figcaption></figure>`).join('\n')}
+</div>
+<p class="ai-note reveal">${esc(t.aiNote)}</p>
 </section>
 
 <section class="section safe" id="${t.safe.id}" aria-labelledby="safe-title">
 <div class="home-actions" id="home-actions">
-<a class="cta cta-experience" href="experience/">ホーム画面をつくる <span aria-hidden="true">↗</span></a>
 ${cta('wl-email')}
 </div>
 <div class="section-head reveal"><p class="eyebrow">${esc(t.safe.eyebrow)}</p><h2 id="safe-title">${esc(t.safe.title)}</h2></div>
@@ -229,13 +234,11 @@ ${footer('../')}
 }
 
 mkdirSync(P('legal'), { recursive: true });
-mkdirSync(P('experience'), { recursive: true });
 writeFileSync(P('index.html'), indexPage());
-writeFileSync(P('experience', 'index.html'), experiencePage({ head, header, footer, designs: t.designs.items, modes: t.designs.modes, esc }));
 for (const f of readdirSync(path.join(R, 'legal')).filter(f => f.endsWith('.html'))) writeFileSync(P('legal', f), legalPage(f));
 
 // robots / sitemap
 writeFileSync(P('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
-const urls = ['/', '/experience/', '/legal/terms.html', '/legal/privacy.html', '/legal/tokushoho.html', '/legal/support.html'];
+const urls = ['/', '/legal/terms.html', '/legal/privacy.html', '/legal/tokushoho.html', '/legal/support.html'];
 writeFileSync(P('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE_URL}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log('pages ok');
