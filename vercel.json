@@ -3,6 +3,26 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/legal/index.html", "destination": "/legal/", "permanent": true },
+    { "source": "/legal", "destination": "/legal/", "permanent": true },
+    { "source": "/experience", "destination": "/#designs", "permanent": true },
+    { "source": "/experience/", "destination": "/#designs", "permanent": true },
+    { "source": "/experience/index.html", "destination": "/#designs", "permanent": true },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [{ "type": "host", "value": "matsuru-web.vercel.app" }],
+      "destination": "https://matsuru.mobby.online/:path",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/waitlist",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
     { "source": "/api/waitlist", "destination": "https://matsuru.pages.dev/api/waitlist" }
   ]

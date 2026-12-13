@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://matsuru.mobby.online/</loc></url>
-  <url><loc>https://matsuru.mobby.online/legal/terms.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://matsuru.mobby.online/</loc>
+    <image:image><image:loc>https://matsuru.mobby.online/og-image.png</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/gothic-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/gothic-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/street-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/street-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/ruby-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/ruby-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/scrapbook-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/scrapbook-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/bloom-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/bloom-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/graffiti-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/graffiti-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/concrete-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/concrete-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/letter-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/letter-grid.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/magazine.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/glass.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/neon.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/train.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/gallery-dark.webp</image:loc></image:image>
+    <image:image><image:loc>https://matsuru.mobby.online/img/previews/gallery-light.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://matsuru.mobby.online/legal/</loc></url>
   <url><loc>https://matsuru.mobby.online/legal/privacy.html</loc></url>
-  <url><loc>https://matsuru.mobby.online/legal/tokushoho.html</loc></url>
   <url><loc>https://matsuru.mobby.online/legal/support.html</loc></url>
+  <url><loc>https://matsuru.mobby.online/legal/terms.html</loc></url>
+  <url><loc>https://matsuru.mobby.online/legal/tokushoho.html</loc></url>
 </urlset>

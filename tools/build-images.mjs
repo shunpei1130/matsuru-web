@@ -1,6 +1,6 @@
 // public/img 用の画像を assets/ から作る。実行: cd tools && npm run images
 import sharp from 'sharp';
-import { readdirSync } from 'node:fs';
+import { readdirSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const R = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +19,7 @@ await trimmed(A('brand','matsuru-logo-fermata-stacked.png'), O('img','brand','lo
 await trimmed(A('brand','matsuru-mark-fermata-transparent.png'), O('img','brand','mark.webp'), 240);
 await sharp(A('brand','matsuru-mark-fermata-transparent.png')).trim({ threshold: 1 }).resize({ width: 160 }).png().toFile(O('legal','mark.png'));
 for (const f of readdirSync(A('splash'))) await sharp(A('splash', f)).png({ compressionLevel: 9 }).toFile(O('img','brand','splash-'+f));
-await sharp(A('app-icon','favicon.png')).resize(32,32).png().toFile(O('favicon.png'));
+copyFileSync(A('app-icon','favicon.png'), O('favicon.png'));
 await sharp(A('app-icon','icon.png')).resize(180,180).flatten({ background: '#fff' }).png().toFile(O('apple-touch-icon.png'));
 // OGP 1200x630
 const W = 1200, H = 630;
