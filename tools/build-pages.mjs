@@ -115,6 +115,7 @@ function indexPage() {
   return `<!DOCTYPE html>
 <html lang="ja">
 ${head({ root: '', title: t.site.title, description: t.site.description, canonical: '/', extra: `<meta name="google-site-verification" content="gk_JUWE3MDQ1BVixQk_yzqsds53wxNLAboJmCFHFz68">
+  <meta name="msvalidate.01" content="2DFF697898A1F0EE691725D7C85C02A9">
 <link rel="preload" as="image" href="${preview('gothic', '-hero')}" fetchpriority="high">
 <link rel="preload" as="image" href="${preview('bloom', '-hero')}" fetchpriority="high">
 <script>(function(){if(new URLSearchParams(location.search).has('splash'))document.documentElement.classList.add('splash-on');document.documentElement.classList.add('js');})();</script>
