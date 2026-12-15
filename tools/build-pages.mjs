@@ -35,7 +35,7 @@ function head({ root, title, description, canonical, extra = '' }) {
 <link rel="icon" href="${root}favicon.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(t.site.name)}">
+<meta property="og:site_name" content="${esc(t.site.ogName || t.site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE_URL}${canonical}">
@@ -86,8 +86,8 @@ function indexPage() {
   const d = t.designs, v = t.values;
   const ld = { '@graph': [
     {
-      '@type': 'WebSite', '@id': websiteId, url: home, name: t.site.name,
-      alternateName: t.site.reading, inLanguage: t.lang, about: { '@id': appId }
+      '@type': 'WebSite', '@id': websiteId, url: home, name: t.site.ogName || t.site.name,
+      alternateName: [t.site.name, t.site.reading], inLanguage: t.lang, about: { '@id': appId }
     },
     {
       '@type': 'WebPage', '@id': `${home}#webpage`, url: home, name: t.site.title,
